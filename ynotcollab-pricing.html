@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Not Collab Detroit — Services & Pricing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #00e5a0;
+      --purple: #6c3fc5;
+      --purple-light: #8b5cf6;
+      --bg: #07070a;
+      --surface: #0f0f14;
+      --surface2: #141419;
+      --border: #1e1e28;
+      --text: #f0f0f0;
+      --muted: #6b6b7a;
+      --warn: #f59e0b;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Epilogue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7,7,10,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: .9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: .95rem;
+      letter-spacing: -.01em;
+    }
+
+    .nav-logo span { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green);
+      color: #07070a;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .8rem;
+      padding: .5rem 1.1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: .02em;
+      transition: opacity .15s;
+    }
+
+    .nav-cta:hover { opacity: .85; }
+
+    /* HERO */
+    header {
+      padding: 5rem 2rem 4rem;
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Syne', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--green);
+      border: 1px solid rgba(0,229,160,.2);
+      background: rgba(0,229,160,.06);
+      padding: .35rem .85rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 .accent { color: var(--green); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .deposit-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(0,229,160,.07);
+      border: 1px solid rgba(0,229,160,.2);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      max-width: 580px;
+      margin-bottom: 1rem;
+    }
+
+    .deposit-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(0,229,160,.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--green);
+      font-size: 14px;
+    }
+
+    .deposit-banner strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .85rem;
+      color: var(--green);
+      margin-bottom: .2rem;
+    }
+
+    .deposit-banner p {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    /* SECTIONS */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 1.5rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section { margin-bottom: 4rem; }
+
+    /* CARDS GRID */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color .2s, transform .2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--green));
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .card:hover { border-color: #2a2a38; transform: translateY(-2px); }
+    .card:hover::before { opacity: 1; }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+      letter-spacing: -.01em;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .875rem;
+    }
+
+    .price-row:last-of-type { border-bottom: none; margin-bottom: .75rem; }
+    .price-row .label { color: var(--muted); }
+    .price-row .price { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--green); }
+    .price-row .price.add { color: #aaa; font-size: .82rem; }
+
+    .features {
+      list-style: none;
+      margin-top: .75rem;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .features li {
+      font-size: .8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .features li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* FULL WIDTH CARD */
+    .card-full {
+      grid-column: 1 / -1;
+    }
+
+    .warn-note {
+      background: rgba(245,158,11,.07);
+      border: 1px solid rgba(245,158,11,.2);
+      border-radius: 7px;
+      padding: .6rem 1rem;
+      font-size: .78rem;
+      color: var(--warn);
+      margin-top: 1rem;
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    /* INCLUDED PERKS */
+    .perks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .65rem 1rem;
+      font-size: .82rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .perk-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* ADDITIONAL SERVICES */
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    /* PRICE TAG PILL */
+    .pill {
+      display: inline-block;
+      background: rgba(0,229,160,.1);
+      color: var(--green);
+      font-family: 'Syne', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      padding: .25rem .65rem;
+      border-radius: 100px;
+      margin-bottom: .85rem;
+    }
+
+    .tier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface2);
+      border-radius: 7px;
+      padding: .6rem .85rem;
+      margin-bottom: .5rem;
+      font-size: .85rem;
+    }
+
+    .tier-row .t-label { color: var(--muted); }
+    .tier-row .t-price { font-family: 'Syne', sans-serif; font-weight: 700; }
+
+    /* NOTES */
+    .notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .notes-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: .875rem;
+      color: var(--muted);
+    }
+
+    .notes-list li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--purple-light);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    footer h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: .5rem;
+      letter-spacing: -.02em;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: .875rem;
+      margin-bottom: 1.5rem;
+    }
+
+    footer a.cta-big {
+      display: inline-block;
+      background: var(--green);
+      color: #07070a;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      padding: .85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: .02em;
+      transition: opacity .15s;
+    }
+
+    footer a.cta-big:hover { opacity: .85; }
+
+    footer .sub-note {
+      margin-top: 1rem;
+      font-size: .75rem;
+      color: #333;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card, .perk, .tier-row, .notes-list li {
+      animation: fadeUp .4s ease both;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: .8rem 1rem; }
+      header { padding: 3rem 1rem 2.5rem; }
+      .container { padding: 0 1rem 4rem; }
+      h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Why Not <span>Collab</span> Detroit</div>
+  <a class="nav-cta" href="mailto:ynotcollabdet.bookings@gmail.com">Book Now</a>
+</nav>
+
+<header>
+  <div class="badge">Services &amp; Pricing</div>
+  <h1>Podcast &amp; Content<br><span class="accent">Editing Services</span></h1>
+  <p class="hero-sub">Professional podcast editing, short-form content, and social media support — built for creators who move fast.</p>
+  <div class="deposit-banner">
+    <div class="deposit-icon">$</div>
+    <div>
+      <strong>Direct Deposit Required Before Work Begins</strong>
+      <p>A deposit must be received to confirm your booking. No project starts without payment.</p>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- PODCAST VIDEO EDITING -->
+  <div class="section">
+    <div class="section-label">Podcast Video Editing — Editing only, no recording included</div>
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-title">Single Camera</div>
+        <div class="price-row">
+          <span class="label">Up to 30 min final video</span>
+          <span class="price">$150</span>
+        </div>
+        <div class="price-row">
+          <span class="label">Each additional 30 min</span>
+          <span class="price add">+$50</span>
+        </div>
+        <ul class="features">
+          <li>Full edit of raw footage to polished final cut</li>
+          <li>Audio leveling &amp; basic cleanup</li>
+          <li>Color correction &amp; quality export</li>
+          <li>1 revision round included</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Zoom Podcast Edit</div>
+        <div class="price-row">
+          <span class="label">Up to 1 hr raw footage</span>
+          <span class="price">$250</span>
+        </div>
+        <div class="price-row">
+          <span class="label">Each additional hour</span>
+          <span class="price add">+$50</span>
+        </div>
+        <ul class="features">
+          <li>Multi-speaker sync &amp; audio balancing</li>
+          <li>Speaker framing cleanup &amp; transitions</li>
+          <li>Timestamp markers for easy navigation</li>
+          <li>Export optimized for podcast platforms</li>
+        </ul>
+      </div>
+
+      <div class="card card-full">
+        <div class="card-title">2 Camera Podcast Edit</div>
+        <div class="price-row">
+          <span class="label">Multi-cam sync &amp; edit — starting at</span>
+          <span class="price">$300</span>
+        </div>
+        <div class="price-row">
+          <span class="label">Each additional revision round</span>
+          <span class="price add">+$75</span>
+        </div>
+        <ul class="features">
+          <li>Sync of 2 camera angles with seamless cuts</li>
+          <li>Dynamic angle switching based on speaker activity</li>
+          <li>Audio mix across both camera feeds</li>
+          <li>Lower thirds / graphics upon request (quoted separately)</li>
+        </ul>
+        <div class="warn-note">⚠ Final price depends on raw footage length and complexity of the shoot.</div>
+      </div>
+
+      <div class="card card-full">
+        <div class="card-title">3 Camera Podcast Edit</div>
+        <div class="price-row">
+          <span class="label">Advanced multi-cam edit — starting at</span>
+          <span class="price">$400</span>
+        </div>
+        <div class="price-row">
+          <span class="label">Each additional revision round</span>
+          <span class="price add">+$75</span>
+        </div>
+        <ul class="features">
+          <li>Sync of 3 camera angles with professional cutting rhythm</li>
+          <li>Full audio mix with leveling across all feeds</li>
+          <li>Cutaway and B-roll integration available</li>
+          <li>Advanced color grade and branded intro/outro upon request</li>
+        </ul>
+        <div class="warn-note">⚠ Best for studio-style productions. Price scales with footage length &amp; revision scope.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INCLUDED WITH EVERY EDIT -->
+  <div class="section">
+    <div class="section-label">Included With Every Podcast Edit</div>
+    <div class="perks-row">
+      <div class="perk"><div class="perk-dot"></div>Audio leveling</div>
+      <div class="perk"><div class="perk-dot"></div>Timestamp markers</div>
+      <div class="perk"><div class="perk-dot"></div>Basic cleanup</div>
+      <div class="perk"><div class="perk-dot"></div>1 revision round</div>
+      <div class="perk"><div class="perk-dot"></div>Social &amp; podcast platform export</div>
+    </div>
+  </div>
+
+  <!-- ADDITIONAL SERVICES -->
+  <div class="section">
+    <div class="section-label">Additional Services</div>
+    <div class="add-grid">
+
+      <div class="card">
+        <div class="pill">Per Video</div>
+        <div class="card-title">Short-Form Video</div>
+        <div class="tier-row">
+          <span class="t-label">Single video (1–3 min)</span>
+          <span class="t-price">$75–$150</span>
+        </div>
+        <div class="tier-row">
+          <span class="t-label">4 videos / month</span>
+          <span class="t-price">$300</span>
+        </div>
+        <div class="tier-row">
+          <span class="t-label">8 videos / month</span>
+          <span class="t-price">$550</span>
+        </div>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:.75rem;">Videos over 3 min priced case-by-case.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Social Media Scheduling</div>
+        <div class="price-row">
+          <span class="label">Monthly scheduling support</span>
+          <span class="price">$150+</span>
+        </div>
+        <ul class="features" style="margin-top:.5rem;">
+          <li>Client must provide scheduling platform access</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Travel Fee</div>
+        <div class="price-row">
+          <span class="label">Up to 10 miles</span>
+          <span class="price" style="color:#aaa;font-size:.82rem;">No charge</span>
+        </div>
+        <div class="price-row">
+          <span class="label">Per mile beyond 10 miles</span>
+          <span class="price add">+$2/mile</span>
+        </div>
+        <ul class="features" style="margin-top:.5rem;">
+          <li>Applies to on-site shoots. Billed at $20 per 10-mile increment.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- IMPORTANT NOTES -->
+  <div class="section">
+    <div class="section-label">Important Notes</div>
+    <div class="card">
+      <ul class="notes-list">
+        <li>Direct deposit required before any project begins. No exceptions.</li>
+        <li>Pricing is based on raw footage length, camera count, and revision scope.</li>
+        <li>Raw footage must be submitted unedited and in its original format.</li>
+        <li>Additional revisions beyond the included round are billed separately.</li>
+        <li>Rush turnaround available upon request — contact us for details.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <h2>Ready to create something great?</h2>
+  <p>Direct deposit required to secure your booking.</p>
+  <a class="cta-big" href="mailto:ynotcollabdet.bookings@gmail.com">ynotcollabdet.bookings@gmail.com</a>
+  <p class="sub-note">Why Not Collab Detroit · Detroit, MI</p>
+</footer>
+
+</body>
+</html>
